@@ -1,0 +1,24 @@
+LSTM Time Series Hyperparameters
+
+Data & preprocessing
+- total_length: 1500
+- train_ratio: 0.7
+- val_ratio: 0.15
+- sequence_length: 50
+- standardization: z-score using train mean/std
+- synthetic_series: mixed sine waves + trend + Gaussian noise (std=0.1)
+- seed: 42
+
+Model
+- input_size: 1
+- hidden_size: 64
+- num_layers: 2
+- dropout: 0.1
+- output_head: Linear(hidden_size -> 1) on last time step
+
+Training
+- batch_size: 64
+- epochs: 30
+- optimizer: Adam (lr=1e-3, betas=(0.9,0.999), eps=1e-8, weight_decay=0.0)
+- loss: MSELoss
+- device: cuda if available else cpu
